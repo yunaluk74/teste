@@ -1,6 +1,6 @@
 <?php
 $host = 'localhost';
-$db   = 'dimas_db';
+$db   = 'alunos_db';
 $user = 'root';
 $pass = ''; // Padrão do XAMPP é vazio
 

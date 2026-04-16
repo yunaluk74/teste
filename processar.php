@@ -7,7 +7,7 @@ if (isset($_POST['btn_salvar'])) {
     $email = $_POST['email'];
     $senha = password_hash($_POST['senha'], PASSWORD_DEFAULT); // Segurança sempre!
 
-    $stmt = $pdo->prepare("INSERT INTO conta_tab (NOME, EMAIL, SENHA) VALUES (:n, :e, :s)");
+    $stmt = $pdo->prepare("INSERT INTO cad_usuarios (NOME, EMAIL, SENHA) VALUES (:n, :e, :s)");
     $stmt->execute(['n' => $nome, 'e' => $email, 's' => $senha]);
 
     header("Location: index.php?sucesso=1");
@@ -18,7 +18,7 @@ if (isset($_POST['btn_salvar'])) {
 // AÇÃO DE EXCLUIR
 if (isset($_GET['excluir'])) {
     $id = $_GET['excluir'];
-    $stmt = $pdo->prepare("DELETE FROM conta_db WHERE ID = :id");
+    $stmt = $pdo->prepare("DELETE FROM cad_usuarios WHERE ID = :id");
     $stmt->execute(['id' => $id]);
 
     header("Location: index.php?excluido=1");

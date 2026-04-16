@@ -13,7 +13,7 @@ $modo_edicao = false;
 // 2. Só preenchemos o array se o parâmetro 'editar' existir na URL
 if (isset($_GET['editar'])) {
     $id = $_GET['editar'];
-    $stmt = $pdo->prepare("SELECT * FROM conta_tab WHERE id = :id");
+    $stmt = $pdo->prepare("SELECT * FROM cad_usuarios WHERE id = :id");
     $stmt->execute(['id' => $id]);
     
     $dados = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -57,7 +57,7 @@ if (isset($_GET['editar'])) {
         <div class="form-group">
             <label>Nome:</label>
             <input type="text" name="nome" value="<?= htmlspecialchars($usuario_edit['nome']) ?>" required>
-        </div>
+        </div
         <div class="form-group">
             <label>E-mail:</label>
             <input type="email" name="email" value="<?= htmlspecialchars($usuario_edit['email']) ?>" required>
@@ -93,7 +93,7 @@ if (isset($_GET['editar'])) {
         </thead>
         <tbody>
             <?php
-            $stmt = $pdo->query("SELECT * FROM conta_tab ORDER BY id DESC");
+            $stmt = $pdo->query("SELECT * FROM cad_usuarios ORDER BY id DESC");
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)): ?>
             <tr>
                 <td><?= $row['id'] ?></td>
